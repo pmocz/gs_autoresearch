@@ -15,7 +15,6 @@ To set up a new experiment session, work with the user to:
 3. **Read the in-scope files**:
    - `program.md` — this file.
    - `optimize.py` — the file you modify.
-   Also read `../freegs/11-optimise-coils.py` for context on the physics problem.
 4. **Initialize results.tsv**: create `results.tsv` with just the header row. The baseline will be recorded after the first run.
 5. **Confirm and go**.
 
@@ -23,7 +22,7 @@ To set up a new experiment session, work with the user to:
 
 ## The physics problem
 
-We are optimising the coil positions of a small test tokamak to **minimize the maximum mechanical
+We are optimizing the coil positions of a small test tokamak to **minimize the maximum mechanical
 force on any coil**, while ensuring the plasma boundary (LCFS) does not intersect the vessel wall.
 
 The inner optimizer is **Differential Evolution (DE)** — a population-based gradient-free method.
