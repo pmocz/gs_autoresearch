@@ -1,11 +1,11 @@
 #!/usr/bin/env python
 """
-Tokamak coil optimization script. Single-file.
 Usage: python optimize.py
 """
 
 import time
 import freegs
+from freegs.machine import Coil, ShapedCoil, Wall, Machine
 from freegs import optimise as opt
 
 # ---------------------------------------------------------------------------
@@ -15,6 +15,18 @@ from freegs import optimise as opt
 # Grid resolution (lower = faster solves, less accurate)
 NX = 65         # Radial grid points
 NY = 65         # Vertical grid points
+
+# Coil positions — these are what the agent tunes across runs.
+# P1L and P1U are rectangular "shaped" coils defined by four corner points (R, Z).
+# P2L and P2U are point coils defined by (R, Z).
+P1L_CORNERS = [(0.95, -1.15), (0.95, -1.05), (1.05, -1.05), (1.05, -1.15)]
+P1U_CORNERS = [(0.95,  1.15), (0.95,  1.05), (1.05,  1.05), (1.05,  1.15)]
+P2L = (1.75, -0.6)   # (R, Z)
+P2U = (1.75,  0.6)   # (R, Z)
+
+# Wall vertices (R, Z) — do not change unless you know what you're doing
+WALL_R = [0.75, 0.75, 1.5, 1.8, 1.8, 1.5]
+WALL_Z = [-0.85, 0.85, 0.85, 0.25, -0.25, -0.85]
 
 # Plasma parameters
 PAXIS = 1e3     # Plasma pressure on axis [Pascals]
@@ -31,36 +43,21 @@ ISOFLUX = [
     (1.7,  0.0, 0.84, 0.0),
 ]
 
-# Differential Evolution parameters
-N = 10          # Population size (must be >= 4)
-CR = 0.3        # Crossover probability [0, 1]
-F = 1.0         # Differential weight [0, 2]
-
-# Evaluation budget: total equilibrium solves allowed.
-# MAXGEN is derived as MAX_EVALS // N so the total work is always fixed.
-MAX_EVALS = 200
-
-# Controls: which coil degrees of freedom to optimize
-# Available coils: P1L, P1U, P2L, P2U
-# Available DOFs: opt.CoilRadius(label), opt.CoilHeight(label)
-CONTROLS = [
-    opt.CoilRadius("P2U"),
-    opt.CoilRadius("P2L"),
-    opt.CoilHeight("P2L"),
-]
-
-# Objective function to minimize (a callable taking an Equilibrium)
-# Built-ins: opt.max_coil_force, opt.no_wall_intersection, opt.max_abs_coil_current
-# Combine with: opt.weighted_sum(f1, f2) or opt.weighted_sum((f1, w1), (f2, w2))
-MEASURE = opt.weighted_sum(opt.max_coil_force, opt.no_wall_intersection)
-
 # ---------------------------------------------------------------------------
-# Fixed setup: tokamak, equilibrium, initial solve  (do not modify)
+# Fixed: build machine, solve, report  (do not modify)
 # ---------------------------------------------------------------------------
 
 t_start = time.time()
 
-tokamak = freegs.machine.TestTokamak()
+tokamak = Machine(
+    coils=[
+        ("P1L", ShapedCoil(P1L_CORNERS)),
+        ("P1U", ShapedCoil(P1U_CORNERS)),
+        ("P2L", Coil(*P2L)),
+        ("P2U", Coil(*P2U)),
+    ],
+    wall=Wall(WALL_R, WALL_Z),
+)
 
 eq = freegs.Equilibrium(
     tokamak=tokamak,
@@ -78,53 +75,14 @@ constrain = freegs.control.constrain(
 
 freegs.solve(eq, profiles, constrain)
 
-initial_force = opt.max_coil_force(eq)
-initial_wall  = opt.no_wall_intersection(eq)
-t_after_init = time.time()
-
-print(f"Initial solve done in {t_after_init - t_start:.1f}s")
-print(f"Initial max coil force: {initial_force:.6e} N")
-print(f"Initial wall intersection: {initial_wall}")
-
-# ---------------------------------------------------------------------------
-# Optimization
-# ---------------------------------------------------------------------------
-
-MAXGEN = max(1, MAX_EVALS // N)
-print(f"Running DE: N={N}, MAXGEN={MAXGEN}, CR={CR}, F={F}, total_evals~{N*MAXGEN}")
-
-best_eq = opt.optimise(
-    eq,
-    CONTROLS,
-    MEASURE,
-    N=N,
-    maxgen=MAXGEN,
-    CR=CR,
-    F=F,
-    monitor=None,
-)
-
-# ---------------------------------------------------------------------------
-# Results  (do not modify the format of the lines below the "---" separator)
-# ---------------------------------------------------------------------------
-
 t_end = time.time()
-best_force = opt.max_coil_force(best_eq)
-best_wall  = opt.no_wall_intersection(best_eq)
-num_evals  = N * MAXGEN
 
-status = "ok" if best_wall == 0.0 else "wall_intersect"
+max_force   = opt.max_coil_force(eq)
+wall_status = "ok" if opt.no_wall_intersection(eq) == 0.0 else "wall_intersect"
 
 print("---")
-print(f"best_force:    {best_force:.6e}")
-print(f"initial_force: {initial_force:.6e}")
-print(f"improvement:   {100*(initial_force - best_force)/initial_force:.2f}%")
-print(f"wall_status:   {status}")
-print(f"num_evals:     {num_evals}")
-print(f"wall_seconds:  {t_end - t_start:.1f}")
-print(f"N:             {N}")
-print(f"MAXGEN:        {MAXGEN}")
-print(f"CR:            {CR}")
-print(f"F:             {F}")
-print(f"NX:            {NX}")
-print(f"NY:            {NY}")
+print(f"max_force:    {max_force:.6e}")
+print(f"wall_status:  {wall_status}")
+print(f"wall_seconds: {t_end - t_start:.1f}")
+print(f"NX:           {NX}")
+print(f"NY:           {NY}")
