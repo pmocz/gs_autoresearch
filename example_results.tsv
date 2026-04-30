@@ -1,0 +1,38 @@
+commit	max_force	wall_status	status	description
+aeac562	5.526134e+04	ok	keep	baseline
+b4aa01c	5.668532e+04	ok	discard	move P2L/P2U outward to R=1.85 (worse)
+e4d84ed	5.499766e+04	ok	keep	move P2L/P2U inward to R=1.65
+9ed9bda	0.000000e+00	crash	crash	move P2L/P2U inward to R=1.55 (solver diverged)
+2fc77cb	6.266038e+04	ok	discard	move P1L/P1U outward to R=1.05-1.15 (worse)
+acb0ca9	3.996822e+04	ok	keep	move P2L/P2U to R=1.65 Z=+-0.5
+1e2868e	3.630410e+04	ok	keep	move P2L/P2U to R=1.65 Z=+-0.4
+9d2c69c	3.483972e+04	ok	keep	move P2L/P2U to R=1.65 Z=+-0.3
+70606fd	3.363320e+04	ok	keep	move P2L/P2U to R=1.65 Z=+-0.2
+1d2152d	3.082844e+04	ok	keep	move P2L/P2U to R=1.65 Z=+-0.1
+d79510b	3.164716e+04	ok	discard	move P2L/P2U to Z=+-0.05 (worse than 0.1)
+6dba779	2.906254e+04	ok	keep	P2L/P2U at R=1.70 Z=+-0.1
+8029587	2.891145e+04	ok	keep	P2L/P2U at R=1.75 Z=+-0.1
+f91bf3e	2.999140e+04	ok	discard	P2L/P2U R=1.80 Z=+-0.1 (worse)
+7afd5be	3.169962e+04	ok	discard	P2L/P2U R=1.75 Z=+-0.15 (worse)
+6ed404d	7.061478e+04	ok	discard	X-points moved to Z=+-0.5 (much worse)
+70e86da	2.245357e+04	ok	keep	P1L/P1U shifted to Z center +-0.95
+0ab28a1	1.951482e+04	ok	keep	P1L/P1U shifted to Z center +-0.85
+d7f22f7	1.538933e+04	ok	keep	P1L/P1U shifted to Z center +-0.75
+db0ebdb	1.170198e+04	ok	keep	P1L/P1U shifted to Z center +-0.65
+1af49ab	0.000000e+00	crash	crash	P1L/P1U at Z center +-0.55 (solver diverged)
+0ad4ec1	0.000000e+00	crash	crash	P1L/P1U at Z center +-0.60 (solver diverged)
+672ec06	1.258313e+04	ok	discard	P1L/P1U inward R=0.85-0.95 Z center +-0.65 (worse)
+ebec979	2.106106e+06	wall_intersect	discard	P1L/P1U outward R=1.05-1.15 (plasma hits wall)
+7dfc783	1.029579e+04	ok	keep	P2L/P2U Z=+-0.15 with P1L/P1U at Z center +-0.65
+f2061c5	1.021230e+04	ok	keep	P2L/P2U Z=+-0.20
+0d29360	1.063141e+04	ok	discard	P2L/P2U Z=+-0.25 (worse)
+2c46713	9.489703e+03	ok	keep	P2L/P2U R=1.70 Z=+-0.20
+ee7cf63	9.046468e+03	ok	keep	P2L/P2U R=1.65 Z=+-0.20
+d9decd6	8.708576e+03	ok	keep	P2L/P2U R=1.60 Z=+-0.20
+7a7fb86	8.463281e+03	ok	keep	P2L/P2U R=1.55 Z=+-0.20
+12a54e3	8.325033e+03	ok	keep	P2L/P2U R=1.50 Z=+-0.20
+38e73b8	8.276508e+03	ok	keep	P2L/P2U R=1.45 Z=+-0.20
+363ff6c	8.275146e+03	ok	keep	P2L/P2U R=1.40 Z=+-0.20 (plateau)
+69f8f30	0.000000e+00	crash	crash	P2L/P2U R=1.35 Z=+-0.20 (solver diverged)
+7330675	9.012628e+03	ok	discard	P2L/P2U R=1.40 Z=+-0.10 (worse than +-0.20)
+ba758e9	0.000000e+00	crash	crash	P2L/P2U R=1.40 Z=+-0.30 (solver diverged)

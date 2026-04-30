@@ -69,6 +69,20 @@ program.md      — agent instructions
 results.tsv     — experiment log (untracked)
 ```
 
+## Example
+
+Best equilibrium found — flux surface contours, coil/wall geometry, and safety factor profile:
+
+![Best equilibrium](best_equilibrium.png)
+
+Coil trajectory across agent iterations (R, Z positions of the P2U/P2L coil pair):
+
+![Coil trajectory](coil_trajectory.png)
+
+Optimization progress — max coil force over iterations:
+
+![Progress](progress.png)
+
 ## Design choices
 
 - **Single file to modify.** The agent only touches `optimize.py`. Diffs are small and reviewable.
