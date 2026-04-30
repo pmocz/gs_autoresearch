@@ -1,7 +1,10 @@
 # gs_autoresearch
 
-Autonomous tokamak coil design optimization using the freegs Grad-Shafranov solver.
-Inspired by Karpathy's autoresearch code.
+Philip Mocz (2026)
+
+Autonomous tokamak coil design optimization using the
+[freegs](https://github.com/freegs-plasma/freegs) Grad-Shafranov solver.
+Inspired by [Karpathy's autoresearch](https://github.com/karpathy/autoresearch).
 
 The idea: give an AI agent a small but real MHD equilibrium setup and let it experiment
 autonomously. Each run is a single Grad-Shafranov solve with a specific coil geometry. The
